@@ -35,6 +35,7 @@
 - Paragraph rhythm is secondary to scanability
 - Table density must remain readable
 - Numeric alignment and label wrapping must be reviewed together
+- Metrics and numeric table columns use tabular figures (`font-variant-numeric: tabular-nums`) so changing values do not shift width
 - Filters and controls must keep enough tap area
 
 ---
@@ -51,6 +52,6 @@
 ## 4. Validation Targets
 
 - Must pass card scan review
-- Must pass metric readability review
+- Must pass metric readability review, including tabular figures on changing values
 - Must pass dense table review
 - Must pass mobile overflow review
