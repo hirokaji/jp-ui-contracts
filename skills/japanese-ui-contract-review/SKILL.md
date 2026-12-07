@@ -27,7 +27,7 @@ Recommended:
    ```
 3. Identify the active profile and validation targets.
 4. Create or modify the UI without weakening explicit contract rules.
-5. Inspect the actual application states named by the contract. Use the closest fixtures as reproducible references; fixture success does not validate the application.
+5. Inspect the actual application states named by the contract. Enumerate every state that can reach the surface — normal, long content, empty, error, and loading where it exists — and inspect them side by side (a throwaway state page is acceptable) instead of reviewing only the default state. Use the closest fixtures as reproducible references; fixture success does not validate the application.
 6. When this repository's browser harness is available, run rendered validation:
    ```bash
    npm install
@@ -36,6 +36,9 @@ Recommended:
    ```
 7. Check the actual local application with `npm run check:ui -- --url <local-url>`. This checks document horizontal overflow only. For explicit element measurements, adapt the opt-in helper described in `examples/notification-settings/README.md`; keep its table in DESIGN.md.
 8. Review the rendered result using `validators/scorecard.md` and `docs/conditional-visual-review.md`. Separate MUST failures from contextual recommendations. Unknown required checks remain WARN with acceptance pending. Do not ban colors, gradients or emoji without task-specific evidence.
+   - Grade each finding with the scorecard severity ladder. A confirmed escalation trigger is HIGH on sight and is never averaged down because the surface is minor.
+   - Consolidate one root cause into one finding, listing every confirmed location.
+   - When the review scope includes operability, apply the optional accessibility layer in `docs/accessibility-review.md`: a keyboard-only walk, then accessible name / role / state checks against the WCAG 2.2 criteria listed there. Items that could not be checked are reported as `Not verified`, not as passes.
 9. Attribute each WARN or FAIL to exactly one primary bucket:
    - missing contract rule
    - weak profile default
@@ -73,9 +76,11 @@ Return a compact review record containing:
 
 ## Findings
 - Finding:
+- Severity: HIGH / MEDIUM / LOW
 - Attribution:
 - Evidence:
 - Change made:
+- Not verified:
 
 ## Residual risk
 - Remaining manual checks:

@@ -4,6 +4,10 @@ All notable changes to `jp-ui-contracts` are documented here.
 
 ## [Unreleased]
 
+- Add finding severity (HIGH / MEDIUM / LOW), escalation triggers, evidence and `Not verified` recording, and a cheaper-fix preference order to the scorecard, adapted from `better-interface` in jakubkrehel/skills (MIT).
+- Add an optional accessibility review layer (`docs/accessibility-review.md`): keyboard and accessible-name walks tied to WCAG 2.2 criteria, wired into the scorecard, review checklist and the review skill. It is a manual layer; no automated gate changes.
+- Add a state coverage rule to the fixture matrix (normal / long / empty / error / loading rendered side by side), adapted from the `break` and `state-machine` skills in jakubkrehel/skills.
+- Add narrow-width (320px) and 200% text-resize rules and a matching validation target to the base contract; add tabular-figures rules for changing numeric values to the base and dashboard contracts; note the iOS 16px input-zoom rule in the base contract and review checklist.
 - Add `motion-expand` fixture, `recipes/motion.css`, and Japanese motion rules in the base contract (Section 10): animated surfaces must not clip Japanese text, state-changing labels must reserve their widest width, and `prefers-reduced-motion` must be honored.
 - Add conditional visual review: separate required contract failures from contextual recommendations; retain source attribution for adapted review cues.
 - Add a synthetic notification-settings before/after example with shared content and behavior across normal, long, empty and error states.
