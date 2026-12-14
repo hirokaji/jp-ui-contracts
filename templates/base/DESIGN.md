@@ -196,6 +196,7 @@ html:lang(ja) {
 - Placeholder is not a label replacement
 - Japanese IME input states must remain legible
 - Error and help text must stay readable at smaller sizes
+- On iOS, input text below 16px makes the page zoom on focus; keep mobile input text at 16px, or state the accepted alternative explicitly in the project contract
 
 ### Cards
 - Keep title, body, meta, and actions visually separated
@@ -205,6 +206,7 @@ html:lang(ja) {
 - Table density must be tuned separately from paragraph density
 - Numeric alignment and label wrapping must be reviewed
 - Avoid applying article-style line-height to high-density tables
+- Changing numeric values (timers, counts, prices, numeric columns) use tabular figures (`font-variant-numeric: tabular-nums`) so digits do not shift width; figures inside prose stay proportional
 
 ### Navigation
 - Mixed Japanese and English labels must be reviewed
@@ -246,6 +248,8 @@ html:lang(ja) {
 - Table fallback strategy must be explicit
 - Form spacing must be verified on small screens
 - Dense desktop UI must not be copied directly onto mobile
+- Content and controls must remain reachable at the narrowest supported width (start from 320 CSS px) and at 200% text resize, without clipping or overlap; text containers take `min-height`, not a fixed `height`, where growth would clip content
+- Never disable user scaling (`maximum-scale=1`, `user-scalable=no`) to hold a layout together
 
 ---
 
@@ -311,4 +315,5 @@ Do not imitate Western editorial spacing in Japanese body text without review.
 - Must pass form density review
 - Must pass motion review for expanding surfaces and state-changing labels
 - Must pass mobile layout review
+- Must pass narrow-width (320px) and 200% text-resize review
 - Must pass color contrast review
