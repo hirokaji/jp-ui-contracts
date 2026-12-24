@@ -36,6 +36,50 @@ The output violates the contract, breaks readability or usability, or reveals th
 | Form readability | Labels, help text, errors, and controls stay readable | Form is usable but visually strained | Form copy becomes cramped or ambiguous |
 | Mobile stability | Mobile layout remains readable and operable | Some areas need refinement | Mobile layout breaks readability or operability |
 | Contract traceability | Problems can be mapped back to a contract rule | Some issues are only loosely traceable | Failures cannot be traced back to any contract rule |
+| Accessibility (optional layer) | Keyboard walk and accessible names checked against `docs/accessibility-review.md` | Layer applied partially; unchecked items recorded as `Not verified` | A control has no accessible name, no visible focus, or no keyboard path |
+
+---
+
+## Finding severity
+
+The overall rating above grades the output. Individual findings carry a severity, so a ranked report does not average a blocker away.
+
+- `HIGH`: blocks a task, misleads the user, hides content or controls, risks data loss, or repeats systemically across screens.
+- `MEDIUM`: meaningfully harms comprehension, efficiency, adaptability or consistency.
+- `LOW`: isolated polish with limited task impact.
+
+Within a severity, rank by reach: a finding against a shared token, template rule or common component outranks the same symptom in one leaf screen. Consolidate one root cause into one finding and list every confirmed location in it.
+
+### Escalation triggers
+
+Once confirmed by inspection, these are `HIGH` on sight, whatever the surface:
+
+- An interactive control with no accessible name.
+- A keyboard-reachable control with no visible focus indicator.
+- A control or path reachable by pointer but not by keyboard.
+- Motion or auto-playing content that ignores `prefers-reduced-motion`.
+- Content or a control clipped, overlapped or unreachable at 320px width or 200% zoom.
+- Text or a control whose rendered contrast pair fails the ratio required by `docs/accessibility-review.md`.
+- State or meaning carried by color alone.
+- A destructive action with no confirmation, undo or distinct treatment.
+- Truncated content with no way to reach the full value.
+- An error that names no way to recover from it.
+
+Triggers set severity only; whether the symptom is present is decided by the check that owns the rule.
+
+### Evidence and the cheaper fix
+
+Every finding cites where it was observed (file, fixture, URL, viewport and state) and shows the current behavior. A check that could not be run is recorded as `Not verified`, never as a finding and never as a pass.
+
+When more than one fix would work, prefer the earliest that does:
+
+1. **Delete** what space, a native element or an existing rule already carries.
+2. **Use the platform**: the native element or control instead of a custom rebuild.
+3. **Reuse what the project has**: an existing token, spacing step or contract rule before any new value.
+4. **Correct the value** in the owning layer.
+5. **Add** a new token, wrapper or rule only when the above cannot fix it.
+
+Severity and fix preference are adapted from `better-interface` in [jakubkrehel/skills](https://github.com/jakubkrehel/skills) (MIT; commit `672ae44ace6aaed65b86cbb1e2fd6fbea0e79578`, checked 2026-11-29), restructured for this repository's PASS / WARN / FAIL scale and Japanese UI scope. See `docs/accessibility-review.md` for the companion layer and full provenance.
 
 ---
 
@@ -99,6 +143,13 @@ media / saas / docs / dashboard / base
 - Table:
 - Form:
 - Mobile:
+- Accessibility (optional layer): checked / Not verified
+
+## Findings (ranked by severity, then reach)
+- Severity: HIGH / MEDIUM / LOW
+- Location and state:
+- Evidence:
+- Not verified:
 
 ## Contract return
 - Missing rule:

@@ -86,6 +86,12 @@ Covers:
 
 ---
 
+## State coverage rule
+
+Every fixture and comparison example enumerates the states that can reach its surface — normal, long content, empty, and error, plus loading where the surface has one — and renders them side by side on one page with shared content and behavior, so a reviewer can compare states instead of trusting the default state alone. The notification-settings comparison example is the existing instance of this rule. A state that cannot be rendered is named in the fixture README as unexamined, not silently omitted.
+
+This rule is adapted from the `break` and `state-machine` skills in [jakubkrehel/skills](https://github.com/jakubkrehel/skills) (MIT; commit `672ae44ace6aaed65b86cbb1e2fd6fbea0e79578`, checked 2026-11-29), narrowed to this repository's failure-corpus fixtures.
+
 ## Promotion rule
 
 A new fixture should not be added because a UI pattern is popular. Add or split a fixture when a failure is:
