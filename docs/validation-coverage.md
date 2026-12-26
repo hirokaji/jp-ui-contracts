@@ -59,6 +59,7 @@ CI の `rendered-validation-evidence` を展開し、`playwright-report/` の失
 URL・viewport・同じディレクトリの画像名も記録します。原因の帰属は調査まで WARN とします。
 
 失敗画像は `failure-<fixture>-<検査名>-<project>-<幅>x<高さ>-retry<番号>.png` です。
+テスト開始後に Chromium の起動に失敗した場合も、起動エラーを同じ JSON に記録します。
 撮影できない場合は `screenshot` が `null` になります。別プロセスの CLI は従来の
 `ui-evidence/run-*/report.json` と取得できた `viewport.png` を参照してください。
 証跡は Chromium のみで、Firefox / WebKit 互換は未保証です。

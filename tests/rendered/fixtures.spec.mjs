@@ -1,9 +1,7 @@
 import { test, expect } from '@playwright/test';
-import { browserScope, recordFailure } from './evidence.mjs';
+import { browserScope, registerPageEvidence } from './evidence.mjs';
 
-test.afterEach(async ({ page }, testInfo) => {
-  await recordFailure(testInfo, testInfo.title.split(':')[0], page);
-});
+registerPageEvidence(test, title => title.split(':')[0]);
 
 const fixtures = [
   'long-paragraphs',

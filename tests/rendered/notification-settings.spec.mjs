@@ -2,12 +2,9 @@ import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { parseMeasuredElements, inspectMeasuredElements } from '../../validators/measured-elements.mjs';
-import { browserScope, recordFailure } from './evidence.mjs';
+import { browserScope, registerPageEvidence } from './evidence.mjs';
 
-test.afterEach(async ({ context }, testInfo) => {
-  const fixture = testInfo.title.startsWith('settings') ? 'notification-settings' : 'measured-elements';
-  await recordFailure(testInfo, fixture, context.pages()[0]);
-});
+registerPageEvidence(test, title => title.startsWith('settings') ? 'notification-settings' : 'measured-elements');
 
 const directory = 'examples/notification-settings';
 const contract = await readFile(`${directory}/DESIGN.md`, 'utf8');

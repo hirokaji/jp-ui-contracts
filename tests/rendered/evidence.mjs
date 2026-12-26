@@ -3,6 +3,19 @@ import { stripVTControlCharacters } from 'node:util';
 
 export const browserScope = 'Chromium only. Firefox/WebKit compatibility is not guaranteed.';
 
+export function registerPageEvidence(test, fixtureFor) {
+  test.afterEach(async ({ context }, testInfo) => {
+    await recordFailure(testInfo, fixtureFor(testInfo.title), context.pages()[0]);
+  });
+
+  // Playwright skips the context-dependent hook if Chromium fails to launch.
+  test.afterEach(async ({}, testInfo) => {
+    if (!testInfo.attachments.some(item => item.name === 'failure-attribution')) {
+      await recordFailure(testInfo, fixtureFor(testInfo.title));
+    }
+  });
+}
+
 export async function recordFailure(testInfo, fixture, page) {
   if (!['failed', 'timedOut'].includes(testInfo.status)) return;
 
