@@ -2,6 +2,12 @@ import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { parseMeasuredElements, inspectMeasuredElements } from '../../validators/measured-elements.mjs';
+import { browserScope, recordFailure } from './evidence.mjs';
+
+test.afterEach(async ({ context }, testInfo) => {
+  const fixture = testInfo.title.startsWith('settings') ? 'notification-settings' : 'measured-elements';
+  await recordFailure(testInfo, fixture, context.pages()[0]);
+});
 
 const directory = 'examples/notification-settings';
 const contract = await readFile(`${directory}/DESIGN.md`, 'utf8');
@@ -20,7 +26,7 @@ async function evidence(page, testInfo, name, checks) {
   await page.screenshot({ path, fullPage: true });
   await testInfo.attach(name, { path, contentType: 'image/png' });
   await testInfo.attach(`${name}-measurements`, { contentType: 'application/json', body: Buffer.from(JSON.stringify({
-    sourceHashes, url: page.url(), viewport: page.viewportSize(), browser: page.context().browser().version(),
+    browserScope, sourceHashes, url: page.url(), viewport: page.viewportSize(), browser: page.context().browser().version(),
     measuredAt: new Date().toISOString(), checks,
     notChecked: ['native IME', 'screen reader', '200% browser zoom', 'user task time', 'ancestor clipping/overlap', 'visual taste'],
   }, null, 2)) });

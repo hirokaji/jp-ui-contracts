@@ -4,6 +4,11 @@ import { promisify } from 'node:util';
 import { readFile, readdir, copyFile, mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createServer } from 'node:http';
+import { browserScope, recordFailure } from './evidence.mjs';
+
+test.afterEach(async ({}, testInfo) => {
+  await recordFailure(testInfo, 'overflow-cli');
+});
 
 const execute = promisify(execFile);
 const base = 'http://127.0.0.1:4173/examples/overflow-walkthrough';
@@ -55,6 +60,7 @@ test('walkthrough detects the failure, verifies the repair and captures README e
   await copyFile(join(broken.directory, 'viewport.png'), join(target, 'before.png'));
   await copyFile(join(fixed.directory, 'viewport.png'), join(target, 'after.png'));
   await writeFile(join(target, 'measurements.json'), JSON.stringify({
+    browserScope,
     generatedBy: 'tests/rendered/adoption.spec.mjs',
     note: 'Synthetic demonstration, not a reported production incident. Resized desktop Chromium; not Pixel 7 emulation.',
     before: broken.report, after: fixed.report,

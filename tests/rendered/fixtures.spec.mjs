@@ -1,4 +1,9 @@
 import { test, expect } from '@playwright/test';
+import { browserScope, recordFailure } from './evidence.mjs';
+
+test.afterEach(async ({ page }, testInfo) => {
+  await recordFailure(testInfo, testInfo.title.split(':')[0], page);
+});
 
 const fixtures = [
   'long-paragraphs',
@@ -38,7 +43,7 @@ async function captureEvidence(page, testInfo, fixture) {
     contentType: 'image/png',
   });
   await testInfo.attach('render-evidence', {
-    body: Buffer.from(JSON.stringify({ fixture, ...metrics }, null, 2)),
+    body: Buffer.from(JSON.stringify({ fixture, browserScope, ...metrics }, null, 2)),
     contentType: 'application/json',
   });
 
