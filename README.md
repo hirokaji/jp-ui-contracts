@@ -35,24 +35,44 @@ Japanese UI design contracts and focused browser checks for AI-assisted developm
 
 ## 試す
 
-Git・Node.js 22・Python 3.12を使い、公開済みv0.3.1を試す手順です。`check:ui`はv0.3.0から利用できます。
+### 10分ウォークスルー
+
+公開版v0.3.1で、まずSaaSの契約を1件検証します。続いて、冒頭の通知設定画面で横はみ出しを検出します。時間はGit・Python 3.12・Node.js 22（npm同梱）が使える状態からの目安です。
+
+**1. 契約の結果を見る（約2分）**
+
+ターミナルAで、取得先に同名のフォルダがない場所から始めます。Pythonの追加パッケージは不要です。`python`が見つからない場合は、Python 3.12を起動できるコマンド名に読み替えてください。
 
 ```bash
 git clone --branch v0.3.1 https://github.com/hirokaji/jp-ui-contracts.git
 cd jp-ui-contracts
+python validators/contract.py validate --strict examples/sample-saas/DESIGN.md
+```
+
+端末に **`PASS examples/sample-saas/DESIGN.md [saas]`** と出れば、[契約](examples/sample-saas/DESIGN.md)の静的検証は完了です。タグ取得時の`detached HEAD`は正常です。
+
+**2. 画面の検査を準備する（約5分）**
+
+同じ場所でPlaywright、次に対応するChromiumを取得します。初回は数百MBのダウンロードがあり、回線によっては10分を超えます。Linuxでは日本語フォント（例：Noto CJK）も用意してください。
+
+```bash
 npm install --ignore-scripts --no-audit --no-fund
 npx playwright install chromium
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-サーバーを動かしたまま別のターミナルを開き、同じリポジトリのルートで次を一つずつ実行します。
+**3. 幅412pxで修正前後を比べる（約3分）**
+
+サーバーを動かしたまま、ターミナルBで同じリポジトリのルートを開きます。最初のFAILで止まらないよう、次のコマンドは一つずつ実行してください。
 
 ```bash
-npm run check:ui -- --url http://127.0.0.1:8000/examples/overflow-walkthrough/before.html
-npm run check:ui -- --url http://127.0.0.1:8000/examples/overflow-walkthrough/after.html
+npm run check:ui -- --url http://127.0.0.1:8000/examples/overflow-walkthrough/before.html --width 412
+npm run check:ui -- --url http://127.0.0.1:8000/examples/overflow-walkthrough/after.html --width 412
 ```
 
-修正前は**FAIL（終了コード1）**、修正後は**PASS（終了コード0）**が期待結果です。`ui-evidence/run-*/`にJSONレポートと画像が残ります。ERROR（終了コード2）は検査未成立です。最初のFAILで止まるため、二つのコマンドを`&&`でつながないでください。
+修正前は**FAIL（終了コード1）**、修正後は**PASS（終了コード0）**が期待結果です。`scrollWidth`が`clientWidth`を1pxより多く超えるとFAILです。ERROR（終了コード2）は検査未成立です。サーバーの起動とChromiumの取得を確認してください。
+
+各回の出力の`Evidence:`が指すフォルダで`report.json`と`viewport.png`を開きます。両方PASSで画像の日本語が四角になっていたら、日本語フォントを追加して再検査してください。終わったらターミナルAでCtrl+Cを押してサーバーを停止します。
 
 Windows、Linuxの依存関係、結果の読み方、失敗時の対処を含む[最初からの導入手順](docs/getting-started.md)があります。
 
@@ -110,7 +130,7 @@ URLは実際の画面へ置き換えてください。SPAでは`--ready-selector
 ## 提供する部品
 
 - [CSS recipes](recipes/)：日本語本文、見出し、和欧混植、フォームのCSS断片
-- [7種類のfixture](fixtures/fixture-matrix.md)：長文、混植見出し、長いURL、フォーム、表、モバイル幅、技術文書
+- [mainの8種類のfixture](fixtures/fixture-matrix.md)：長文、混植見出し、長いURL、フォーム、表、モバイル幅、技術文書、展開アニメーション（`motion-expand`は未リリース）
 - [Scorecard](validators/scorecard.md)：目視でPASS / WARN / FAILを判断する観点
 - [Agent Skill](skills/japanese-ui-contract-review/SKILL.md)：契約を読み、検証し、原因のある層を修正する手順。利用するエージェントへの適応が必要です。
 - [Examples](examples/)：設計例と、失敗・修正の実行例
