@@ -48,10 +48,13 @@ export function parseOptions(args) {
 }
 
 export function measureDocument(doc = document) {
-  // In quirks mode the body can expose the viewport's scrolling dimensions.
-  const scroller = doc.scrollingElement ?? doc.documentElement;
+  const root = doc.documentElement;
+  // In quirks mode body.clientWidth includes any reserved scrollbar gutter.
+  const useBody = doc.scrollingElement === doc.body && doc.body &&
+    doc.defaultView.getComputedStyle(root).scrollbarGutter === 'auto';
+  const scroller = useBody ? doc.body : root;
   return {
-    title: doc.title, lang: doc.documentElement.lang,
+    title: doc.title, lang: root.lang,
     clientWidth: scroller.clientWidth,
     scrollWidth: scroller.scrollWidth,
     bodyScrollWidth: doc.body?.scrollWidth ?? null,

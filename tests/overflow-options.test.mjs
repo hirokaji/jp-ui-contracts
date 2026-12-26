@@ -23,9 +23,21 @@ for (const { layout, htmlWidth, tableWidth, viewportScrollWidth } of [
     const body = { clientWidth: 412, scrollWidth: viewportScrollWidth };
     const metrics = measureDocument({
       documentElement: { clientWidth: htmlWidth, scrollWidth: tableWidth },
+      defaultView: { getComputedStyle: () => ({ scrollbarGutter: 'auto' }) },
       body, scrollingElement: body,
     });
     assert.equal(metrics.clientWidth, body.clientWidth);
     assert.equal(metrics.scrollWidth, body.scrollWidth);
   });
 }
+
+test('excludes a reserved scrollbar gutter from the available width in quirks mode', () => {
+  const body = { clientWidth: 412, scrollWidth: 410 };
+  const metrics = measureDocument({
+    documentElement: { clientWidth: 397, scrollWidth: 410 },
+    defaultView: { getComputedStyle: () => ({ scrollbarGutter: 'stable' }) },
+    body, scrollingElement: body,
+  });
+  assert.equal(metrics.clientWidth, 397);
+  assert.equal(metrics.scrollWidth, 410);
+});
