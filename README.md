@@ -130,7 +130,7 @@ URLは実際の画面へ置き換えてください。SPAでは`--ready-selector
 ## 提供する部品
 
 - [CSS recipes](recipes/)：日本語本文、見出し、和欧混植、フォームのCSS断片
-- [7種類のfixture](fixtures/fixture-matrix.md)：長文、混植見出し、長いURL、フォーム、表、モバイル幅、技術文書
+- [mainの8種類のfixture](fixtures/fixture-matrix.md)：長文、混植見出し、長いURL、フォーム、表、モバイル幅、技術文書、展開アニメーション（`motion-expand`は未リリース）
 - [Scorecard](validators/scorecard.md)：目視でPASS / WARN / FAILを判断する観点
 - [Agent Skill](skills/japanese-ui-contract-review/SKILL.md)：契約を読み、検証し、原因のある層を修正する手順。利用するエージェントへの適応が必要です。
 - [Examples](examples/)：設計例と、失敗・修正の実行例
