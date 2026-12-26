@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseOptions } from '../validators/overflow.mjs';
+import { measureDocument, parseOptions } from '../validators/overflow.mjs';
 
 test('requires an explicit local URL and rejects malformed arguments', () => {
   for (const args of [[], ['--url', 'file:///tmp/a.html'], ['--url', 'https://example.com'],
@@ -12,4 +12,32 @@ test('requires an explicit local URL and rejects malformed arguments', () => {
   for (const host of ['localhost', '127.0.0.1', '[::1]']) {
     assert.equal(parseOptions(['--url', `http://${host}:8000/`]).width, 412);
   }
+});
+
+// Quirks mode: a table can outgrow the viewport or just a narrow html box.
+for (const { layout, htmlWidth, tableWidth, viewportScrollWidth } of [
+  { layout: 'min-content', htmlWidth: 1008, tableWidth: 1008, viewportScrollWidth: 1008 },
+  { layout: 'narrow', htmlWidth: 200, tableWidth: 257, viewportScrollWidth: 412 },
+]) {
+  test(`measures the scrolling body with a ${layout} html box in quirks mode`, () => {
+    const body = { clientWidth: 412, scrollWidth: viewportScrollWidth };
+    const metrics = measureDocument({
+      documentElement: { clientWidth: htmlWidth, scrollWidth: tableWidth },
+      defaultView: { getComputedStyle: () => ({ scrollbarGutter: 'auto' }) },
+      body, scrollingElement: body,
+    });
+    assert.equal(metrics.clientWidth, body.clientWidth);
+    assert.equal(metrics.scrollWidth, body.scrollWidth);
+  });
+}
+
+test('excludes a reserved scrollbar gutter from the available width in quirks mode', () => {
+  const body = { clientWidth: 412, scrollWidth: 410 };
+  const metrics = measureDocument({
+    documentElement: { clientWidth: 397, scrollWidth: 410 },
+    defaultView: { getComputedStyle: () => ({ scrollbarGutter: 'stable' }) },
+    body, scrollingElement: body,
+  });
+  assert.equal(metrics.clientWidth, 397);
+  assert.equal(metrics.scrollWidth, 410);
 });

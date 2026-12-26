@@ -47,6 +47,20 @@ export function parseOptions(args) {
   };
 }
 
+export function measureDocument(doc = document) {
+  const root = doc.documentElement;
+  // In quirks mode body.clientWidth includes any reserved scrollbar gutter.
+  const useBody = doc.scrollingElement === doc.body && doc.body &&
+    doc.defaultView.getComputedStyle(root).scrollbarGutter === 'auto';
+  const scroller = useBody ? doc.body : root;
+  return {
+    title: doc.title, lang: root.lang,
+    clientWidth: scroller.clientWidth,
+    scrollWidth: scroller.scrollWidth,
+    bodyScrollWidth: doc.body?.scrollWidth ?? null,
+  };
+}
+
 // This measures a page. It does not parse or certify a DESIGN.md contract.
 export async function checkOverflow(options) {
   const root = resolve(options.output);
@@ -73,12 +87,7 @@ export async function checkOverflow(options) {
     }
     await page.locator(options.readySelector).first().waitFor({ state: 'visible', timeout: options.timeout });
     await page.waitForFunction(() => document.fonts.status === 'loaded', null, { timeout: options.timeout });
-    const metrics = await page.evaluate(() => ({
-      title: document.title, lang: document.documentElement.lang,
-      clientWidth: document.documentElement.clientWidth,
-      scrollWidth: document.documentElement.scrollWidth,
-      bodyScrollWidth: document.body?.scrollWidth ?? null,
-    }));
+    const metrics = await page.evaluate(measureDocument);
     report.metrics = metrics;
     if (metrics.clientWidth <= 0) throw new Error('Document has no measurable viewport width');
     const excessPx = metrics.scrollWidth - metrics.clientWidth;
