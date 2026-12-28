@@ -51,6 +51,19 @@
 
 出力先は`--output`で変更できます。URLや画面に業務情報が含まれる場合、Evidenceにも含まれます。リポジトリの`.gitignore`は既定の`ui-evidence/`を除外しますが、独自の出力先は自身で管理してください。
 
+## rendered test の失敗を追う
+
+CI の `rendered-validation-evidence` を展開し、`playwright-report/` の失敗したテストで
+`failure-attribution` を開きます。`test-results/<テスト別ディレクトリ>/failure-attribution.json`
+と同じ内容です。fixture、テスト条件、project、再試行番号、エラーを記録し、ページがあれば
+URL・viewport・同じディレクトリの画像名も記録します。原因の帰属は調査まで WARN とします。
+
+失敗画像は `failure-<fixture>-<検査名>-<project>-<幅>x<高さ>-retry<番号>.png` です。
+テスト開始後に Chromium の起動に失敗した場合も、起動エラーを同じ JSON に記録します。
+撮影できない場合は `screenshot` が `null` になります。別プロセスの CLI は従来の
+`ui-evidence/run-*/report.json` と取得できた `viewport.png` を参照してください。
+証跡は Chromium のみで、Firefox / WebKit 互換は未保証です。
+
 ## PASSでも残る反例
 
 `overflow: hidden`で部品内の文字を切り落とした画面は、文書全体が横に広がらなければPASSになります。これは「見切れがない」という検査ではありません。この限界を回帰テストでも明示しています。

@@ -1,7 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
+import { browserScope } from './tests/rendered/evidence.mjs';
 
 export default defineConfig({
   testDir: './tests/rendered',
+  metadata: { browserScope },
   timeout: 30_000,
   expect: { timeout: 5_000 },
   fullyParallel: true,
