@@ -4,6 +4,10 @@ All notable changes to `jp-ui-contracts` are documented here.
 
 ## [Unreleased]
 
+- Correct local-URL overflow measurements in quirks mode by measuring body when it is the scrolling element and the root scrollbar gutter is auto; retain root measurements otherwise (PR #33). Keep the 1 CSS px tolerance and document unverified combinations.
+- Add condition-specific failure screenshots and failure-attribution JSON to rendered test Evidence, including a fallback for Chromium startup failures (PR #34). Preserve existing acceptance checks and state Chromium-only scope.
+- Align validation documentation with the current measurement implementation and distinguish notification state coverage from the unimplemented side-by-side presentation requirement.
+
 - Add finding severity (HIGH / MEDIUM / LOW), escalation triggers, evidence and `Not verified` recording, and a cheaper-fix preference order to the scorecard, adapted from `better-interface` in jakubkrehel/skills (MIT).
 - Add an optional accessibility review layer (`docs/accessibility-review.md`): keyboard and accessible-name walks tied to WCAG 2.2 criteria, wired into the scorecard, review checklist and the review skill. It is a manual layer; no automated gate changes.
 - Add a state coverage rule to the fixture matrix (normal / long / empty / error / loading rendered side by side), adapted from the `break` and `state-machine` skills in jakubkrehel/skills.
