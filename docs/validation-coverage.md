@@ -22,7 +22,9 @@
 
 `validators/overflow.mjs`はChromiumで指定ページを開き、次の条件を検査します。
 
-`document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1`
+`measuredElement.scrollWidth <= measuredElement.clientWidth + 1`
+
+mainでは、`document.scrollingElement === document.body`かつルートの算出済み`scrollbar-gutter`が`auto`の場合、`measuredElement`は`body`です。それ以外は`document.documentElement`を測ります。互換モードでの誤判定修正（PR #33）は未リリースで、公開済みv0.3.1は常に`document.documentElement`を測ります。余白予約とhtml自体の幅指定を併用するケース、および互換モードで`scrollingElement`がnullになる実画面は未検証です。
 
 許容差は1 CSS pxです。既存fixtureの文書全体の横はみ出し検査と同じ基準です。フォント、本文行間、契約のValidation Targetsを読み取って判定する機能ではありません。
 
