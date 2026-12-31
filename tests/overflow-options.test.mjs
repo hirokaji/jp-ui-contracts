@@ -14,6 +14,14 @@ test('requires an explicit local URL and rejects malformed arguments', () => {
   }
 });
 
+test('contract measurements are opt-in and require a nonempty path', () => {
+  const base = ['--url', 'http://127.0.0.1:8000/'];
+  assert.equal(parseOptions(base).contract, undefined);
+  assert.equal(parseOptions([...base, '--contract', 'a directory/DESIGN.md']).contract, 'a directory/DESIGN.md');
+  assert.throws(() => parseOptions([...base, '--contract', '  ']));
+  assert.throws(() => parseOptions([...base, '--contract']));
+});
+
 // Quirks mode: a table can outgrow the viewport or just a narrow html box.
 for (const { layout, htmlWidth, tableWidth, viewportScrollWidth } of [
   { layout: 'min-content', htmlWidth: 1008, tableWidth: 1008, viewportScrollWidth: 1008 },
