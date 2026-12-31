@@ -34,12 +34,12 @@ function clearFeedback() {
   name.removeAttribute('aria-invalid');
   result.textContent = '';
 }
-function validate() {
+function validate(focusOnError = true) {
   clearFeedback();
   if (!name.value.trim()) {
     error.hidden = false;
     name.setAttribute('aria-invalid', 'true');
-    name.focus();
+    if (focusOnError) name.focus();
     return false;
   }
   return true;
@@ -50,5 +50,6 @@ form.addEventListener('submit', event => {
 });
 form.addEventListener('reset', clearFeedback);
 form.addEventListener('input', clearFeedback);
-if (state === 'error') { name.value = ''; validate(); }
+// Embedded initial errors must not steal focus or scroll the comparison page.
+if (state === 'error') { name.value = ''; validate(window.self === window.top); }
 document.querySelector('#settings').dataset.uiReady = 'true';

@@ -4,6 +4,9 @@ All notable changes to `jp-ui-contracts` are documented here.
 
 ## [Unreleased]
 
+- Add a responsive notification-settings state comparison page reusing the existing before/after screens, with independent operations and four browser regression cases. Embedded initial errors no longer steal the host page focus; submitted errors still restore input focus.
+- Separate mandatory acceptance, optional accessibility review coverage, finding severity and unverified checks in the review guidance. Existing contract rules and automated thresholds remain unchanged.
+
 - Correct local-URL overflow measurements in quirks mode by measuring body when it is the scrolling element and the root scrollbar gutter is auto; retain root measurements otherwise (PR #33). Keep the 1 CSS px tolerance and document unverified combinations.
 - Add condition-specific failure screenshots and failure-attribution JSON to rendered test Evidence, including a fallback for Chromium startup failures (PR #34). Preserve existing acceptance checks and state Chromium-only scope.
 - Align validation documentation with the current measurement implementation and distinguish notification state coverage from the unimplemented side-by-side presentation requirement.
