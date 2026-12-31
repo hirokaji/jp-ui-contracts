@@ -36,7 +36,8 @@ export default defineConfig({
     },
     {
       name: 'mobile-chromium',
-      testIgnore: /adoption\.spec\.mjs/,
+      // CLI launches resized desktop Chromium itself; do not count it as Pixel 7 evidence.
+      testIgnore: /(?:adoption|notification-cli)\.spec\.mjs/,
       use: {
         ...devices['Pixel 7'],
         browserName: 'chromium',

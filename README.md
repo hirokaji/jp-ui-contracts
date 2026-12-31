@@ -102,16 +102,17 @@ URLは実際の画面へ置き換えてください。SPAでは`--ready-selector
 | `python validators/contract.py validate ...` | DESIGN.md | 必須情報や一部の禁止CSSが静的チェックを満たすか |
 | `npm run test:rendered` | このリポジトリのfixtureと回帰例 | 定義した画面と条件で、検査が期待どおりに働くか |
 | `npm run check:ui -- --url ...` | 自分で指定したローカル画面 | 指定幅で文書全体が横にはみ出していないか |
+| `npm run check:ui -- --url ... --contract path/to/DESIGN.md`（main・未リリース） | 契約表で明示した要素 | 上記に加え、文字サイズ・行間・要素自身の収まりが指定条件を満たすか |
 
 **契約ファイルのPASS、リポジトリのCI成功、利用者の画面のPASSは、それぞれ別の結果です。**
 
-`check:ui`はDESIGN.mdの文字サイズや行間を自動照合しません。`overflow: hidden`で部品の内容を切り落とした画面も、文書が横に広がらなければPASSになります。美的品質、IME操作、アクセシビリティ全般、Firefox / WebKit、実機での適合も、この結果だけでは保証しません。
+`check:ui`の既定動作はDESIGN.mdの文字サイズや行間を自動照合しません。`overflow: hidden`で部品の内容を切り落とした画面も、文書が横に広がらなければPASSになります。mainの`--contract`は`Measured Elements`表の指定要素だけを追加検査します。祖先によるクリップや重なり、契約全体への適合、美的品質、IME操作、アクセシビリティ全般、Firefox / WebKit、実機での適合は保証しません。
 
 自動検査と手動確認の対応、終了コード、Evidence、反例は[検証範囲](docs/validation-coverage.md)を参照してください。
 
 ## mainで追加した比較例（未リリース）
 
-[通知設定の比較例](examples/notification-settings/README.md)は、同じ文言・操作で通常、長文、空入力、エラーを比較します。DESIGN.mdで指定した要素の文字サイズ・行間・内容の収まりをPlaywrightで検査し、画面全体の横はみ出しだけでは見逃す文字切れを再現します。既存の`check:ui`の判定範囲は変わりません。
+[通知設定の比較例](examples/notification-settings/README.md)は、同じ文言・操作で通常、長文、空入力、エラーを比較します。DESIGN.mdで指定した要素の文字サイズ・行間・内容の収まりをPlaywrightで検査し、画面全体の横はみ出しだけでは見逃す文字切れを再現します。`check:ui --contract`で同じ計測を実行でき、不具合版・修正版・許容される横スクロールの反例をCLI経由でCI検証します。契約なしの動作と公開済みv0.3.1は変わりません。具体的なコマンドは比較例のREADMEを参照してください。
 
 [条件付き視覚レビュー](docs/conditional-visual-review.md)では、装飾、カード、見出しなどを用途と根拠から判断します。色やグラデーションを一律に禁止せず、契約違反と任意の改善提案を分けます。
 

@@ -34,7 +34,7 @@ Recommended:
    npx playwright install chromium
    npm run test:rendered
    ```
-7. Check the actual local application with `npm run check:ui -- --url <local-url>`. This checks document horizontal overflow only. For explicit element measurements, adapt the opt-in helper described in `examples/notification-settings/README.md`; keep its table in DESIGN.md.
+7. Check the actual local application with `npm run check:ui -- --url <local-url>`. This checks document horizontal overflow only by default. On unreleased main, add `--contract <DESIGN.md>` for its explicit Measured Elements table, or use the Playwright helper described in `examples/notification-settings/README.md`. Keep the table in DESIGN.md; neither method certifies the entire contract.
 8. Review the rendered result using `validators/scorecard.md` and `docs/conditional-visual-review.md`. Separate MUST failures from contextual recommendations. Unknown required checks remain WARN with acceptance pending. Do not ban colors, gradients or emoji without task-specific evidence.
    - Record mandatory contract requirements, optional review coverage and inapplicable checks before grading. Use the scorecard's Review scope and acceptance section; severity and acceptance are separate. Optional coverage never waives a mandatory rule.
    - Grade each finding with the scorecard severity ladder. A confirmed escalation trigger is HIGH on sight and is never averaged down because the surface is minor.

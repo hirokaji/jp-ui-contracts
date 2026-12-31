@@ -4,6 +4,9 @@ All notable changes to `jp-ui-contracts` are documented here.
 
 ## [Unreleased]
 
+- Add opt-in `check:ui --contract <DESIGN.md>` measurements using the existing Measured Elements table, with contract SHA-256 and per-check Evidence (schemaVersion 2). Preserve the default overflow-only CLI and schemaVersion 1.
+- Add 19 subprocess regression cases for notification-settings: defective long labels, repaired states at three widths, declared scrolling/decorative counterexamples, legacy Evidence preservation and invalid inputs. The existing rendered CI runs these as resized desktop Chromium checks, not Pixel 7 emulation.
+
 - Add a responsive notification-settings state comparison page reusing the existing before/after screens, with independent operations and four browser regression cases. Embedded initial errors no longer steal the host page focus; submitted errors still restore input focus.
 - Separate mandatory acceptance, optional accessibility review coverage, finding severity and unverified checks in the review guidance. Existing contract rules and automated thresholds remain unchanged.
 

@@ -41,7 +41,32 @@ npx playwright test tests/rendered/notification-settings.spec.mjs
 - FAILの反例: beforeの長文ラベルは文書全体の横はみ出しがなくても要素検査でFAILになる。テスト自体はこのFAILの検出を期待する。
 - WARN / 受入保留: 実IME、読み上げ、実機、200%ブラウザズーム、利用者評価は未確認。契約のReview statusはdraftのままにする。
 
-既存の`check:ui`は文書全体の横はみ出しだけを判定し、この任意表を読みません。必須fixture7種類の内容・合格条件も変更しません。
+`check:ui`は既定では文書全体の横はみ出しだけを判定します。mainでは`--contract`を指定すると、この任意表の検査を追加できます。既存fixtureの内容・合格条件は変更しません。
+
+## CLIから契約表を検査する（main・未リリース）
+
+上記のHTTPサーバーを起動し、リポジトリのルートから一つずつ実行します。v0.3.1タグではこのオプションを使えません。
+
+```bash
+npm run check:ui -- --url "http://127.0.0.1:8000/examples/notification-settings/before.html?state=long" --contract examples/notification-settings/DESIGN.md --ready-selector "[data-ui-ready]" --width 412
+npm run check:ui -- --url "http://127.0.0.1:8000/examples/notification-settings/after.html?state=long" --contract examples/notification-settings/DESIGN.md --ready-selector "[data-ui-ready]" --width 412
+```
+
+beforeは文書全体の検査がPASSでも、`#delivery-label`の局所overflowがFAILとなり終了コード1です。afterは両方PASSで終了コード0です。`state`をnormal / empty / errorに変更して各表示状態を検査できます。CLI自身はボタン操作や状態遷移を実行しません。
+
+`--contract`は実行ディレクトリからの相対パス、または絶対パスを受け付けます。`## Measured Elements`の表だけを読み取り、契約全体を認証しません。読めないファイル、不正な表・CSS selectorはERROR（終了コード2）、指定対象の不在・複数一致・不可視や測定条件違反は既存helperと同じFAIL（終了コード1）です。
+
+契約指定時の`report.json`はschemaVersion 2で、契約のパス・読み取ったバイト列のSHA-256・指定条件、文書と要素の個別結果、未検査範囲を記録します。契約なしは従来のschemaVersion 1と判定範囲を維持します。各回のEvidenceディレクトリは別々に保存します。
+
+`tests/rendered/notification-cli.spec.mjs`を通常の`npm run test:rendered`で実行するため、対象PR・main更新・週次CIに含まれます。追加19ケースは以下を検査します。
+
+- before長文を320 / 412 / 1440pxでFAILと判定する。
+- afterの4状態×3幅をPASSと判定する。
+- 契約なしの従来挙動と、連続実行したEvidenceの保全を確認する。
+- 合成の反例では、afterと同じ内容・操作に装飾と明示的な`scroll-x`対象を追加してPASSを確認する。同じ対象を`fit`にするとFAILになることも確認し、無条件の除外にしない。既存DESIGN.mdは変更せず、試験中に派生した契約のハッシュを残す。
+- ファイル・表・selectorのエラーと、対象の不在・複数一致がPASSにならないことを確認する。
+
+CLIはデスクトップChromiumの幅を変更して起動するため、この19ケースをPixel 7の検証として二重計上しません。配色・装飾の好みは合否に含めず、意図した横スクロールの操作性は未確認として残します。
 
 ## DESIGN.mdから測る範囲
 
