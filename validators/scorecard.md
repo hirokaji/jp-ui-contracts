@@ -40,6 +40,19 @@ The output violates the contract, breaks readability or usability, or reveals th
 
 ---
 
+## Review scope and acceptance
+
+Record the contract rule, surface/state, method and Evidence separately from finding severity. The optional accessibility layer chooses additional review coverage; it never exempts a requirement already present in DESIGN.md or an existing gate.
+
+- A verified violation of an applicable mandatory rule is FAIL.
+- An unverified mandatory check remains WARN with acceptance pending; record `Not verified`.
+- An optional check not performed is `Not verified`, not PASS. Do not claim full accessibility approval.
+- A confirmed escalation trigger remains HIGH, including an incidental discovery outside the planned review scope. Record its impact and route it for review; HIGH alone does not assert a new contract rule, change automated CI, or certify WCAG conformance.
+- An advisory observation without a violated mandatory rule stays a proposal. Aesthetic preference alone is not FAIL.
+- Record inapplicable checks with the reason and the rule's exceptions; do not silently count them as passes.
+
+Examples: an untested keyboard requirement is WARN/acceptance pending; a tested missing keyboard path required by the contract is FAIL/HIGH; a preferred color without a contract violation is a proposal.
+
 ## Finding severity
 
 The overall rating above grades the output. Individual findings carry a severity, so a ranked report does not average a blocker away.

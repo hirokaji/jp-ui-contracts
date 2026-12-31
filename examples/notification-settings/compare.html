@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>通知設定の状態比較</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; color: #20352a; background: #fff; font-family: system-ui, sans-serif; line-height: 1.6; }
+header, h2 { padding: 0 16px; }
+main { max-width: 1440px; margin: auto; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+article { min-width: 0; }
+h3 { padding: 0 16px; }
+iframe { display: block; width: 100%; height: 900px; border: 0; }
+a { color: #174f83; }
+a:focus-visible { outline: 3px solid #174f83; outline-offset: 3px; }
+@media (max-width: 700px) { .pair { grid-template-columns: 1fr; gap: 0; } }
+</style>
+<header><h1>通知設定の状態比較</h1>
+<p>通常・長文・空入力・エラーを、修正前後で比較します。各画面は個別に操作できます。保存はページ内だけです。</p>
+<p>狭い画面では縦に並びます。枠内はスクロールできます。単独表示のリンクでも同じ内容を確認できます。配色の好みは自動合否に含めません。</p></header>
+<main>
+<section aria-labelledby="normal"><h2 id="normal">通常</h2><div class="pair">
+<article><h3><a href="before.html?state=normal">通常・修正前を単独表示</a></h3><iframe title="通常・修正前" data-state="normal" data-variant="before" src="before.html?state=normal"></iframe></article>
+<article><h3><a href="after.html?state=normal">通常・修正後を単独表示</a></h3><iframe title="通常・修正後" data-state="normal" data-variant="after" src="after.html?state=normal"></iframe></article>
+</div></section>
+<section aria-labelledby="long"><h2 id="long">長文</h2><div class="pair">
+<article><h3><a href="before.html?state=long">長文・修正前を単独表示</a></h3><iframe title="長文・修正前" data-state="long" data-variant="before" src="before.html?state=long"></iframe></article>
+<article><h3><a href="after.html?state=long">長文・修正後を単独表示</a></h3><iframe title="長文・修正後" data-state="long" data-variant="after" src="after.html?state=long"></iframe></article>
+</div></section>
+<section aria-labelledby="empty"><h2 id="empty">空入力</h2><div class="pair">
+<article><h3><a href="before.html?state=empty">空入力・修正前を単独表示</a></h3><iframe title="空入力・修正前" data-state="empty" data-variant="before" src="before.html?state=empty"></iframe></article>
+<article><h3><a href="after.html?state=empty">空入力・修正後を単独表示</a></h3><iframe title="空入力・修正後" data-state="empty" data-variant="after" src="after.html?state=empty"></iframe></article>
+</div></section>
+<section aria-labelledby="error"><h2 id="error">エラー</h2><div class="pair">
+<article><h3><a href="before.html?state=error">エラー・修正前を単独表示</a></h3><iframe title="エラー・修正前" data-state="error" data-variant="before" src="before.html?state=error"></iframe></article>
+<article><h3><a href="after.html?state=error">エラー・修正後を単独表示</a></h3><iframe title="エラー・修正後" data-state="error" data-variant="after" src="after.html?state=error"></iframe></article>
+</div></section>
+</main></html>

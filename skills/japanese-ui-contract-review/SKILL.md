@@ -36,6 +36,7 @@ Recommended:
    ```
 7. Check the actual local application with `npm run check:ui -- --url <local-url>`. This checks document horizontal overflow only. For explicit element measurements, adapt the opt-in helper described in `examples/notification-settings/README.md`; keep its table in DESIGN.md.
 8. Review the rendered result using `validators/scorecard.md` and `docs/conditional-visual-review.md`. Separate MUST failures from contextual recommendations. Unknown required checks remain WARN with acceptance pending. Do not ban colors, gradients or emoji without task-specific evidence.
+   - Record mandatory contract requirements, optional review coverage and inapplicable checks before grading. Use the scorecard's Review scope and acceptance section; severity and acceptance are separate. Optional coverage never waives a mandatory rule.
    - Grade each finding with the scorecard severity ladder. A confirmed escalation trigger is HIGH on sight and is never averaged down because the surface is minor.
    - Consolidate one root cause into one finding, listing every confirmed location.
    - When the review scope includes operability, apply the optional accessibility layer in `docs/accessibility-review.md`: a keyboard-only walk, then accessible name / role / state checks against the WCAG 2.2 criteria listed there. Items that could not be checked are reported as `Not verified`, not as passes.
