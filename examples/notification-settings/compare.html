@@ -9,14 +9,17 @@ main { max-width: 1440px; margin: auto; }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 article { min-width: 0; }
 h3 { padding: 0 16px; }
-iframe { display: block; width: 100%; height: 900px; border: 0; }
+iframe { display: block; width: 100%; height: 900px; border: 1px solid #b9c8bf; }
+nav { padding: 0 16px 8px; }
+nav a { margin-right: 16px; }
 a { color: #174f83; }
 a:focus-visible { outline: 3px solid #174f83; outline-offset: 3px; }
 @media (max-width: 700px) { .pair { grid-template-columns: 1fr; gap: 0; } }
 </style>
 <header><h1>通知設定の状態比較</h1>
 <p>通常・長文・空入力・エラーを、修正前後で比較します。各画面は個別に操作できます。保存はページ内だけです。</p>
-<p>狭い画面では縦に並びます。枠内はスクロールできます。単独表示のリンクでも同じ内容を確認できます。配色の好みは自動合否に含めません。</p></header>
+<p>狭い画面では縦に並びます。枠内はスクロールできます。単独表示のリンクでも同じ内容を確認できます。配色の好みは自動合否に含めません。</p>
+<nav aria-label="状態へ移動"><a href="#normal">通常</a><a href="#long">長文</a><a href="#empty">空入力</a><a href="#error">エラー</a></nav></header>
 <main>
 <section aria-labelledby="normal"><h2 id="normal">通常</h2><div class="pair">
 <article><h3><a href="before.html?state=normal">通常・修正前を単独表示</a></h3><iframe title="通常・修正前" data-state="normal" data-variant="before" src="before.html?state=normal"></iframe></article>

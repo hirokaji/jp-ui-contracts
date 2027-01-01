@@ -4,6 +4,7 @@ All notable changes to `jp-ui-contracts` are documented here.
 
 ## [Unreleased]
 
+- Harden the notification-settings regression tests from an independent post-merge review: assert embedded initial errors do not take focus directly (not only via scroll position), compare stacked comparison frames against the content width instead of the raw viewport width, assert CLI error causes, and read the test server origin from the Playwright `baseURL`. Add state anchor links and visible frame borders to the comparison page, and give its section headings the IDs their `aria-labelledby` references expect.
 - Add opt-in `check:ui --contract <DESIGN.md>` measurements using the existing Measured Elements table, with contract SHA-256 and per-check Evidence (schemaVersion 2). Preserve the default overflow-only CLI and schemaVersion 1.
 - Add 19 subprocess regression cases for notification-settings: defective long labels, repaired states at three widths, declared scrolling/decorative counterexamples, legacy Evidence preservation and invalid inputs. The existing rendered CI runs these as resized desktop Chromium checks, not Pixel 7 emulation.
 

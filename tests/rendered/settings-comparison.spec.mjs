@@ -21,10 +21,22 @@ for (const width of [320, 1440]) {
       }
     }
     expect(await page.evaluate(() => scrollY)).toBe(0);
+    // Embedded initial errors must not steal focus; assert it directly, not only via scroll.
+    expect(await page.evaluate(() => document.activeElement?.tagName)).toBe('BODY');
+    for (const variant of ['before', 'after']) {
+      const errorFrame = page.frameLocator('iframe[data-state="error"][data-variant="' + variant + '"]');
+      await expect(errorFrame.locator('#display-name')).not.toBeFocused();
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     const boxes = await page.locator('section').first().locator('iframe').evaluateAll(els => els.map(el => { const r = el.getBoundingClientRect(); return { x:r.x, y:r.y, width:r.width }; }));
     if (width === 1440) { expect(boxes[0].y).toBe(boxes[1].y); expect(boxes[1].x).toBeGreaterThan(boxes[0].x); }
-    else { expect(boxes[1].y).toBeGreaterThan(boxes[0].y); expect(boxes[0].width).toBe(320); }
+    else {
+      expect(boxes[1].y).toBeGreaterThan(boxes[0].y);
+      // Stacked frames span the content width; classic scrollbars make it narrower than the viewport.
+      const clientWidth = await page.evaluate(() => document.documentElement.clientWidth);
+      expect(boxes[0].width).toBe(clientWidth);
+      expect(boxes[1].width).toBe(clientWidth);
+    }
     const frame = page.frameLocator('iframe[data-state="empty"][data-variant="after"]');
     await frame.locator('#save').focus();
     await page.keyboard.press('Enter');
