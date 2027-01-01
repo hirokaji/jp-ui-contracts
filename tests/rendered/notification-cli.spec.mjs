@@ -16,10 +16,10 @@ const digest = text => createHash('sha256').update(text).digest('hex');
 const sourceHashes = Object.fromEntries(await Promise.all(
   ['DESIGN.md', 'before.html', 'after.html', 'settings.js', 'styles.css'].map(async name =>
     [name, digest(await readFile(`${directory}/${name}`))])));
-const base = `http://127.0.0.1:4173/${directory}`;
-let server, origin;
+let server, origin, base;
 
-test.beforeAll(async () => {
+test.beforeAll(async ({ baseURL }) => {
+  base = `${baseURL}/${directory}`;
   const assets = Object.fromEntries(await Promise.all(['after.html', 'settings.js', 'styles.css'].map(async name =>
     [name, await readFile(`${directory}/${name}`, 'utf8')])));
   server = createServer((req, res) => {
@@ -144,13 +144,20 @@ test('notification CLI: unreadable or malformed contracts and invalid selectors 
   expect(missing.code).toBe(2);
   expect(missing.report.status).toBe('ERROR');
   expect(missing.report.checks).toHaveLength(0);
-  for (const source of ['# No measured table', contract.replace('| #reset |', '| [ |')]) {
+  expect(missing.report.error).toContain('ENOENT');
+  // Assert the error cause, so an unrelated runtime failure cannot satisfy these cases.
+  for (const [source, cause, checkIds] of [
+    ['# No measured table', 'Exactly one Measured Elements section is required', []],
+    // The document check completes before the invalid selector throws in the browser.
+    [contract.replace('| #reset |', '| [ |'), 'valid selector', ['document-horizontal-overflow']],
+  ]) {
     await writeFile(file, source);
     const result = await cli(testInfo, `${base}/after.html`, [], file);
     expect(result.code).toBe(2);
     expect(result.report.status).toBe('ERROR');
     expect(result.report.contract.sha256).toBe(digest(source));
-    expect(result.report.error).toBeTruthy();
+    expect(result.report.error).toContain(cause);
+    expect(result.report.checks.map(check => check.id)).toEqual(checkIds);
   }
 });
 
